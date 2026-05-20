@@ -1,0 +1,116 @@
+.educationSection {
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  padding: 100px 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titleSection {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Linha vertical central */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 100%;
+  background-color: var(--color-neon, #BC00DD);
+  box-shadow: 0 0 10px var(--color-neon, #BC00DD);
+}
+
+.timelineItem {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  width: 50%;
+}
+
+/* Altera o lado dos cards alternadamente */
+.timelineItem:nth-child(even) {
+  align-self: flex-end;
+  justify-content: flex-start;
+}
+
+.timelineDot {
+  position: absolute;
+  right: -10px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-neon, #BC00DD);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--color-neon, #BC00DD);
+  z-index: 10;
+}
+
+.timelineItem:nth-child(even) .timelineDot {
+  left: -10px;
+}
+
+.timelineYear {
+  position: absolute;
+  top: -25px;
+  right: 0;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.timelineItem:nth-child(even) .timelineYear {
+  left: 0;
+}
+
+.timelineCard {
+  width: 85%;
+  background-color: #111111;
+  border: 1px solid rgba(188, 0, 221, 0.3);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 0 15px rgba(188, 0, 221, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.timelineCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-neon, #BC00DD);
+}
+
+.timelineCard h3 {
+  color: #ffffff;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.timelineCard p {
+  color: var(--color-muted, #8E8E93);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .timeline::before { left: 20px; }
+  .timelineItem { width: 100%; justify-content: flex-start; align-self: flex-start !important; }
+  .timelineDot { left: 10px !important; }
+  .timelineYear { left: 40px !important; top: -5px; }
+  .timelineCard { width: calc(100% - 50px); margin-left: 50px; }
+}

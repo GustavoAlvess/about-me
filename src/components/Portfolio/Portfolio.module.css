@@ -1,0 +1,158 @@
+.portfolio {
+  background-color: var(--bg-color);
+  padding: 4rem 16rem;
+}
+
+.heading {
+  font-size: 2rem;
+  text-align: center;
+  margin: 5rem 0;
+  color: var(--text-color);
+}
+
+.heading span {
+  color: var(--main-color);
+  text-shadow: 0 0 10px rgba(204, 0, 255, 0.3);
+}
+
+.portfolioContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- ESTRUTURA DO NOTEBOOK EM CSS --- */
+.laptopWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  display: block;
+  perspective: 1000px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-bottom: 2rem;
+}
+
+.laptopScreen {
+  background: #1a1a1a;
+  border: 12px solid #222222;
+  border-radius: 12px 12px 0 0;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  box-shadow: 0 0 30px rgba(204, 0, 255, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+.screenContent {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.screenContent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Efeito de cortina escura ao passar o mouse */
+.screenOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(204, 0, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #ffffff;
+}
+
+.screenOverlay i {
+  font-size: 2.5rem;
+}
+
+.screenOverlay span {
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.laptopBase {
+  background: #e0e0e0;
+  background: linear-gradient(to bottom, #d6d6d6, #8c8c8c);
+  height: 14px;
+  width: 114%;
+  margin-left: -7%;
+  border-radius: 0 0 8px 8px;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Entalhe frontal para abrir o notebook */
+.laptopNotch {
+  background: #2d2d2d;
+  width: 60px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 0 0 4px 4px;
+}
+
+/* --- TEXTOS DO PROJETO --- */
+.projectInfo {
+  text-align: center;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.projectInfo h3 {
+  font-size: 1.5rem;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.projectInfo p {
+  font-size: 1.1rem;
+  color: #a6a6a6;
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+/* --- ANIMAÇÃO HOVER (MOCKUP REAGINDO) --- */
+.laptopWrapper:hover .laptopScreen {
+  transform: rotateX(2deg) scale(1.02);
+  box-shadow: 0 0 35px var(--main-color);
+}
+
+.laptopWrapper:hover .screenContent img {
+  transform: scale(1.05);
+}
+
+.laptopWrapper:hover .screenOverlay {
+  opacity: 1;
+}
+
+/* Responsividade básica para o grid */
+@media (max-width: 768px) {
+  .portfolio {
+    padding: 4rem 2rem;
+  }
+  .portfolioContainer {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}

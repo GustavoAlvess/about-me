@@ -1,0 +1,54 @@
+.testimonialsSection {
+  min-height: 80vh;
+  background-color: #0a0a0a;
+  padding: 100px 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.titleSection {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 4rem;
+}
+
+.boxContainer {
+  display: flex;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1000px;
+  justify-content: center;
+}
+
+.box {
+  background: linear-gradient(145deg, #121212, #181818);
+  padding: 2.5rem;
+  border-radius: 16px;
+  width: 100%;
+  border-left: 4px solid var(--color-neon, #BC00DD);
+}
+
+.texto {
+  color: #d1d1d6;
+  font-style: italic;
+  line-height: 1.6;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.infoUser h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.infoUser span {
+  color: var(--color-neon, #BC00DD);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .boxContainer { flex-direction: column; }
+}

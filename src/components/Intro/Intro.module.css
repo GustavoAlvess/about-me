@@ -1,0 +1,70 @@
+.introContainer {
+  position: fixed;
+  inset: 0;
+  background-color: #000000;
+  z-index: 9999; /* Garante que fica por cima de tudo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s;
+}
+
+.fadeOut {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.content {
+  text-align: center;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  animation: fadeInText 0.8s ease-out forwards;
+}
+
+.highlight {
+  color: var(--color-neon, #BC00DD);
+  text-shadow: 0 0 15px rgba(188, 0, 221, 0.6);
+}
+
+.progressBarContainer {
+  width: 150px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 0 auto;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-neon, #BC00DD);
+  box-shadow: 0 0 10px var(--color-neon, #BC00DD);
+  animation: fillProgress 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Animações */
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fillProgress {
+  to {
+    width: 100%;
+  }
+}

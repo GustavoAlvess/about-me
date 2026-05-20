@@ -1,0 +1,76 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: rgba(10, 10, 10, 0.8); 
+  backdrop-filter: blur(10px); 
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.logoHighlight {
+  color: var(--color-neon, #BC00DD);
+}
+
+/* --- ESSA PARTE FAZ A MÁGICA DA APROXIMAÇÃO --- */
+.navLinks {
+  display: flex;
+  gap: 2.5rem; /* Espaço entre cada palavra do menu */
+  margin-left: auto; /* Empurra todo o bloco de links para a direita, mas mantém controle do container */
+  
+  /* CASO QUEIRA ELES MUITO COLADOS NO LOGO, desative a linha acima (margin-left: auto) 
+     e mude o display da .navbar para justify-content: center com um gap menor. */
+}
+
+.navLinkItem {
+  color: var(--color-muted, #8E8E93);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+.navLinkItem:hover {
+  color: #ffffff;
+}
+
+/* Aplicação direta na classe injetada pelo react-scroll */
+.active {
+  color: #ffffff !important;
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-neon, #BC00DD);
+  box-shadow: 0 0 10px var(--color-neon, #BC00DD);
+}
+
+/* Responsividade básica */
+@media (max-width: 968px) {
+  .navbar {
+    padding: 0 5%;
+  }
+  .navLinks {
+    gap: 1.5rem;
+  }
+}

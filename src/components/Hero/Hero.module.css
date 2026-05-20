@@ -1,0 +1,137 @@
+.heroContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10%;
+  gap: 2rem;
+}
+
+.content {
+  max-width: 550px;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.highlight {
+  color: #a000bc;
+}
+
+.typingContainer {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-neon);
+  margin-bottom: 1.5rem;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+  color: #a000bc;
+}
+
+.description {
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.iconLink {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-neon);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.iconLink:hover {
+  background: rgba(188, 0, 221, 0.2);
+}
+
+.ctaButton {
+  background-color: var(--color-neon);
+  color: white;
+  padding: 0.8rem 2.5rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--neon-glow);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  background-color: #a000bc;
+}
+
+/* No seu arquivo Home.module.css */
+
+.profileImg {
+  max-height: 110vh; /* Mantendo sua altura definida */
+  object-fit: contain;
+  transition: filter 0.5s ease;
+  
+  /* --- APLICANDO O DEGRADÊ DE TRANSPARÊNCIA (MÁSCARA) --- */
+  
+  /* Para navegadores baseados em Webkit (Chrome, Safari, Edge moderno, Opera) */
+  -webkit-mask-image: linear-gradient(
+    to bottom, 
+    rgba(0, 0, 0, 1) 50%,   /* Começa totalmente visível */
+    rgba(0, 0, 0, 0.4) 85%,  /* Começa a sumir */
+    rgba(0, 0, 0, 0) 100%    /* Totalmente transparente na base */
+  );
+  
+  /* Propriedade padrão (para Firefox e compatibilidade futura) */
+  mask-image: linear-gradient(
+    to bottom, 
+    rgba(0, 0, 0, 1) 20%, 
+    rgba(0, 0, 0, 0.4) 45%, 
+    rgba(0, 0, 0, 0) 100%
+  );
+
+  /* Garante que a máscara não se repita e cubra a imagem */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Mantendo seu efeito de hover */
+.profileImg:hover {
+  filter: grayscale(0%);
+}
+
+/* Responsivo básico */
+@media (max-width: 968px) {
+  .heroContainer {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 120px 20px 60px 20px;
+  }
+  .socials {
+    justify-content: center;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

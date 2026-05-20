@@ -1,0 +1,59 @@
+.servicesSection {
+  min-height: 50vh;
+  background-color: #080808;
+  padding: 70px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.titleSection {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 4rem;
+}
+
+.titleSection span {
+  color: var(--color-neon, #BC00DD);
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.card {
+  background-color: #121212;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--color-neon, #BC00DD);
+  box-shadow: 0 10px 25px rgba(188, 0, 221, 0.15);
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: var(--color-muted, #8E8E93);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

@@ -5,17 +5,17 @@ export default function Portfolio() {
   const meusProjetos = [
     {
       id: 1,
-      titulo: "E-Commerce Tech",
-      descricao: "Plataforma completa de vendas com painel administrativo.",
-      imagem: "https://raw.githubusercontent.com/FelipeSantos92Dev/FelipeSantos92Dev/main/projets-exemplo.png", // Imagem que aparece na tela do notebook
-      link: "https://github.com/gustavoalves" // Link para onde o usuário vai ao clicar
+      titulo: "BookVerse",
+      descricao: "Plataforma literária para estudantes.",
+      imagem: "https://i.ibb.co/ZpcYHJHC/Captura-de-tela-2026-06-19-091658.png", // Imagem que aparece na tela do notebook
+      link: "https://book-verse-front.vercel.app/" // Link para onde o usuário vai ao clicar
     },
     {
       id: 2,
-      titulo: "Landing Page Neon",
-      descricao: "Site institucional feito para uma agência de design.",
-      imagem: "https://raw.githubusercontent.com/FelipeSantos92Dev/FelipeSantos92Dev/main/projets-exemplo.png",
-      link: "https://github.com/gustavoalves"
+      titulo: "Glow Agenda",
+      descricao: "Plataforma de agendamentos online com gerenciamento para administrador.",
+      imagem: "https://i.ibb.co/zVPq8vVK/Captura-de-tela-2026-06-19-092043.png",
+      link: "https://glow-agenda-pi.vercel.app/"
     }
   ];
 
